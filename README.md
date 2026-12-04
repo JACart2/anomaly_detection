@@ -12,7 +12,7 @@ Anomaly Detection for a ROS2 system. Integrates with LiteLLM (https://docs.litel
 6. Decision evaluation and alert publishing to `config.yaml:alert_topic`.
 7. `.mcap` bag recording of run context monitoring `config.yaml:raw_input_topic` via the Bag Recording UI (`bag_recorder_ui_node`) or separate terminal.
 
-## Prerequisites
+Detailed instructions live in the [`docs/`](docs/) folder:
 
 *It is recommended that this system runs in a Docker container that shares a network with (or contains) the source of ROS2 topics publishing system data. See (https://github.com/JACart2/docker_files/blob/main/services/anomaly_detection/Dockerfile)*
 
@@ -158,7 +158,11 @@ Open `http://localhost:5000` to start, pause, resume, or stop recordings. The UI
 
 The separate detector dashboard (`ros2 run anomaly_detection aad_dashboard_bridge`) uses `http://localhost:5001`, so both interfaces can run together.
 
-## Offline Testing
+The Dockerfile downloads a default Ollama model. Check the model, endpoint, and
+artifact output directory in
+[`config.yaml`](anomaly_detection/anomaly_detection/config.yaml).
+See the [usage guide](docs/usage.md#configure-inference) to download and select a
+different model or configure a cloud provider.
 
 Use the [Offline Evaluator Instruction Manual](system_evaluation/OFFLINE_EVALUATOR_MANUAL.md) for environment setup, recording annotations, experiment configuration, CLI options, report interpretation, and troubleshooting.
 
@@ -226,7 +230,10 @@ providers:
 
 ```
 
-Export the referenced key before launching the evaluator:
+The [usage guide](docs/usage.md#bag-recording-ui) explains the bag recorder UI
+and detector dashboard. For replay and labeling, start with the
+[evaluation guide](docs/evaluation.md), which links to the detailed evaluator
+and annotation manuals.
 
 ```bash
 export ANTHROPIC_API_KEY='...'
@@ -237,7 +244,8 @@ python3 system_evaluation/scripts/run_offline_evaluation.py \
 
 Use `--provider-config PATH` to select a different profile file. Direct node runs may instead set `AAD_LLM_PROVIDERS_PATH` or `llm.provider_config`.
 
-See `config.yaml` for full deployment configuration options, including model selection, topic names, and trigger script registration.
+- [Architecture diagram](docs/architecture_diagram.jpeg)
+- [Dataflow diagram](docs/dataflow_diagram.jpeg)
 
 ## Attributions
 
